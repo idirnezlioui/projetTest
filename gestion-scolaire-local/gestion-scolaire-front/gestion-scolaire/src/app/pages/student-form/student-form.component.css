@@ -1,0 +1,101 @@
+* {
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+.title-container{
+    text-align: center;
+    margin: 20px 0;
+}
+
+.title-container h2{
+    font-size: 28px;
+    font-weight: 700;
+    color: #007bff;
+}
+
+.title-container p{
+    font-size: 16px;
+    color: #555;
+}
+
+/* Container formulaire + fiche */
+.form-preview-container{
+    padding: 20px 15px;
+}
+
+/* Formulaire */
+.student-form{
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.form-field{
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label{
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+input, select, textarea{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: all 0.3s ease-in-out;
+}
+
+input:focus, select:focus, textarea:focus{
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.2);
+}
+
+.error{
+    color: red;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Bouton */
+button{
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: #fff;
+    font-weight: 600;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+button:hover{
+    background: #0056b3;
+}
+
+button:disabled{
+    background: #ccc;
+}
+
+/* Preview */
+.student-preview{
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Responsive */
+@media (max-width: 992px){
+    .student-form, .student-preview{
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px){
+    .form-preview-container{
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+
+<div class="container-fluid py-4 bg-light min-vh-100 d-flex flex-column align-items-center">
+  <div class="title-container text-center mb-4">
+    <h2 class="fw-bold text-primary">👨‍🏫 Ajout d’un Professeur</h2>
+    <p class="text-secondary">Remplissez le formulaire ci-dessous pour enregistrer un nouveau professeur.</p>
+  </div>
+
+  <div class="card shadow-lg border-0 rounded-4 p-4" style="max-width: 600px; width: 100%;">
+    <form [formGroup]="formGroup" (submit)="submit($event)" novalidate>
+
+      <div class="mb-3">
+        <label for="nom" class="form-label fw-semibold">Nom</label>
+        <input type="text" id="nom" class="form-control" formControlName="nom" placeholder="Entrez le nom complet" />
+        @if (isInvalid("nom")) {
+        <div class="error mt-1">Nom requis</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="prenom" class="form-label fw-semibold">Prénom</label>
+        <input type="text" id="prenom" class="form-control" formControlName="prenom" placeholder="Entrez le prénom" />
+        @if (isInvalid("prenom")) {
+        <div class="error mt-1">Prénom requis</div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="email" class="form-label fw-semibold">Email</label>
+        <input type="email" id="email" class="form-control" formControlName="email" placeholder="exemple@ecole.com" />
+        @if (isInvalid("email")) {
+          <div class="error mt-1">
+            @if (formGroup.get('email')?.errors?.['required']) {
+              Email requis.
+            }
+            @if (formGroup.get('email')?.errors?.['email']) {
+              Format d'email invalide.
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label for="numero_telephone" class="form-label fw-semibold">Numéro de téléphone</label>
+        <input
+          type="text"
+          id="numero_telephone"
+          class="form-control"
+          formControlName="numero_telephone"
+          placeholder="Ex : 0555123456"
+        />
+        @if (isInvalid("numero_telephone")) {
+          <div class="error mt-1">
+            @if (formGroup.get('numero_telephone')?.errors?.['required']) {
+              Numéro requis.
+            }
+            @if (formGroup.get('numero_telephone')?.errors?.['pattern']) {
+              Doit contenir exactement 10 chiffres.
+            }
+          </div>
+        }
+      </div>
+
+      <div class="mb-4">
+        <label for="domaine_enseignement" class="form-label fw-semibold">Domaine enseigné</label>
+        <input
+          type="text"
+          id="domaine_enseignement"
+          class="form-control"
+          formControlName="domaine_enseignement"
+          placeholder="Ex : Mathématiques, Informatique..."
+        />
+        @if (isInvalid("domaine_enseignement")) {
+        <div class="error mt-1">Domaine requis</div>
+        }
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 py-2 fw-bold" [disabled]="formGroup.invalid">
+        ➕ Ajouter le professeur
+      </button>
+    </form>
+  </div>
+</div>

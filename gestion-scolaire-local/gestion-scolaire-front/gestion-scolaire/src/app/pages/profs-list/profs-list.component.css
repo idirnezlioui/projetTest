@@ -1,0 +1,117 @@
+/* ===== Container principal ===== */
+.student-liste-container {
+  background-color: #ffffff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* ===== Titre ===== */
+.student-liste-container h2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #0d6efd;
+}
+
+/* ===== Table ===== */
+.student-table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.student-table thead {
+  background: linear-gradient(90deg, #0d6efd, #007bff);
+  color: #fff;
+}
+
+.student-table th {
+  font-size: 15px;
+  font-weight: 600;
+  padding: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.student-table td {
+  padding: 12px;
+  color: #333;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.student-table tr:hover {
+  background-color: #eef4ff !important;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+/* ===== Boutons ===== */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn-edit {
+  background: linear-gradient(90deg, #28a745, #218838);
+  color: #fff;
+  border: none;
+}
+
+.btn-edit:hover {
+  background: linear-gradient(90deg, #218838, #1e7e34);
+  transform: translateY(-2px);
+}
+
+.btn-delete {
+  background: linear-gradient(90deg, #dc3545, #b02a37);
+  color: #fff;
+  border: none;
+}
+
+.btn-delete:hover {
+  background: linear-gradient(90deg, #b02a37, #8a1c28);
+  transform: translateY(-2px);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .student-liste-container {
+    padding: 20px;
+  }
+
+  .student-table th,
+  .student-table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  .btn {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .student-liste-container {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .student-liste-container h2 {
+    font-size: 20px;
+  }
+
+  td button {
+    display: block;
+    margin: 5px auto;
+    width: 90%;
+  }
+
+  .table-responsive {
+    border-radius: 10px;
+  }
+}

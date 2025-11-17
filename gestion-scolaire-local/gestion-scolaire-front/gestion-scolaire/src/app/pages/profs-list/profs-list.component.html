@@ -1,0 +1,41 @@
+<app-navbar></app-navbar>
+
+<div class="student-liste-container container my-5">
+  <h2 class="text-center mb-4 fw-bold text-primary">Liste des Enseignants</h2>
+
+  <div class="table-responsive shadow-sm rounded-4">
+    <table class="student-table table table-striped table-hover align-middle text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Téléphone</th>
+          <th>Domaine</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prof of profs; track prof.id_prof) {
+        <tr>
+          <td>{{ prof.id_prof }}</td>
+          <td>{{ prof.nom }}</td>
+          <td>{{ prof.prenom }}</td>
+          <td>{{ prof.email }}</td>
+          <td>{{ prof.numero_telephone }}</td>
+          <td>{{ prof.domaine_enseignement }}</td>
+          <td>
+            <button class="btn btn-edit btn-sm me-2" (click)="modifier(prof)">
+              <i class="bi bi-pencil-square"></i> Modifier
+            </button>
+            <button class="btn btn-delete btn-sm" (click)="supprimer(prof.id_prof)">
+              <i class="bi bi-trash"></i> Supprimer
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

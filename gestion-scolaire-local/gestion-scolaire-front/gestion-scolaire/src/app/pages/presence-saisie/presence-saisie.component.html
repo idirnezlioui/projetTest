@@ -1,0 +1,113 @@
+<app-navbar></app-navbar>
+
+@if (userRole) {
+<div class="presence-container container-fluid bg-light py-5 min-vh-100">
+  <div class="student-liste-container card shadow-lg border-0 rounded-4 mx-auto p-4">
+    <h2 class="text-center fw-bold text-primary mb-4">
+      📝 Feuille de Présenc
+    </h2>
+
+    <!-- Filtres -->
+    <div class="filters d-flex flex-wrap justify-content-center gap-3 mb-4">
+      <select class="form-select shadow-sm" [(ngModel)]="selectedNiveau" (change)="onFilterChange()">
+        <option value="">Tous les niveaux</option>
+        @for (n of niveaux; track n) {
+        <option>{{ n.niveau }}</option>
+        }
+      </select>
+
+      <select class="form-select shadow-sm" [(ngModel)]="selectedDomaine" (change)="onFilterChange()">
+        <option value="">Tous les domaines</option>
+        @for (d of domaines; track d) {
+        <option [value]="d.intitule">{{ d.intitule }}</option>
+        }
+      </select>
+
+      <select class="form-select shadow-sm" [(ngModel)]="selectedSeance">
+        <option [value]="">Sélectionnez une séance</option>
+        @for (i of seancesCount; track i) {
+        <option [value]="i">Séance {{ i }}</option>
+        }
+      </select>
+    </div>
+
+    <!-- Tableau -->
+    <div class="table-responsive rounded-3 shadow-sm">
+      <table class="table table-hover align-middle text-center">
+        <thead class="table-primary text-white">
+          <tr>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Cours</th>
+            @for (i of seancesCount; track i) {
+            <th>Séance {{ i }}</th>
+            }
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (etudiant of filteredEtudiants; track etudiant) {
+          <tr>
+            <td class="fw-semibold">{{ etudiant.nom }}</td>
+            <td>{{ etudiant.prenom }}</td>
+            <td><span class="badge bg-info text-dark">{{ etudiant.intitule }}</span></td>
+
+            @for (i of seancesCount; track i) {
+            <td [ngClass]="{ 'out-of-range': i > etudiant.nombre_seance }">
+              @if (i <= etudiant.nombre_seance) {
+              <div class="d-flex flex-column align-items-center">
+                <div class="d-flex justify-content-center gap-3">
+                  <label class="form-check-label">
+                    <input type="radio" class="form-check-input"
+                      [checked]="presenceData[getKey(etudiant.num_etudiant!, etudiant.ref_module!, i)] === 'present'"
+                      [name]="'etat_' + etudiant.num_etudiant + '_' + etudiant.ref_module + '_' + i"
+                      value="present"
+                      (change)="onEtatChange(etudiant.num_etudiant!, etudiant.ref_module!, i, 'present')" />
+                    Présent
+                  </label>
+
+                  <label class="form-check-label">
+                    <input type="radio" class="form-check-input"
+                      [checked]="presenceData[getKey(etudiant.num_etudiant!, etudiant.ref_module!, i)] === 'absent'"
+                      [name]="'etat_' + etudiant.num_etudiant + '_' + etudiant.ref_module + '_' + i"
+                      value="absent"
+                      (change)="onEtatChange(etudiant.num_etudiant!, etudiant.ref_module!, i, 'absent')" />
+                    Absent
+                  </label>
+                </div>
+
+                @if (etudiant.seancesRenseignees?.includes(i)) {
+                <small class="text-danger fw-semibold mt-2">Séance déjà renseignée</small>
+                }
+
+                <input type="text" class="form-control observation mt-2"
+                  placeholder="Observation"
+                  [value]="presenceData[getKey(etudiant.num_etudiant!, etudiant.ref_module!, i) + '_obs'] || ''" />
+              </div>
+              }
+            </td>
+            }
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Boutons -->
+    <div class="d-flex flex-wrap justify-content-center mt-4 gap-3">
+      <button class="btn btn-primary px-4 py-2 fw-semibold shadow-sm" (click)="onSubmit()">
+        💾 Enregistrer les présences
+      </button>
+
+      @if (userRole != 'prof') {
+      <button class="btn btn-outline-secondary px-4 py-2 fw-semibold shadow-sm" (click)="imprimerPresence()">
+        🖨️ Imprimer
+      </button>
+      <button class="btn btn-outline-secondary px-4 py-2 fw-semibold shadow-sm" (click)="exporterCSV()">
+        📁 Exporter CSV
+      </button>
+      }
+    </div>
+  </div>
+</div>
+}

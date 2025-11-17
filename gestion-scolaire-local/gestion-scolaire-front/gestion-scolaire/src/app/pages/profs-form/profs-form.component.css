@@ -1,0 +1,98 @@
+/* === Style global === */
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background-color: #f8fafc;
+}
+
+/* === Titre principal === */
+.title-container h2 {
+  font-size: 28px;
+  color: #0d6efd;
+  letter-spacing: 0.5px;
+}
+
+.title-container p {
+  font-size: 16px;
+  color: #6c757d;
+}
+
+/* === Carte principale === */
+.card {
+  background: #ffffff;
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 123, 255, 0.15);
+}
+
+/* === Champs de formulaire === */
+label.form-label {
+  color: #333;
+}
+
+.form-control {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  transition: all 0.3s ease;
+}
+
+.form-control:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+}
+
+input.ng-invalid.ng-touched {
+  border: 1.5px solid #e74c3c;
+  background: #fff2f2;
+}
+
+/* === Message d’erreur === */
+.error {
+  color: #e74c3c;
+  font-size: 13px;
+}
+
+/* === Bouton principal === */
+button[type="submit"] {
+  border-radius: 10px;
+  background: linear-gradient(90deg, #007bff, #0d6efd);
+  transition: all 0.3s ease;
+  font-size: 16px;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+  background: linear-gradient(90deg, #0056b3, #004aad);
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  background: #adb5bd;
+  cursor: not-allowed;
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .card {
+    padding: 1.5rem;
+  }
+
+  .title-container h2 {
+    font-size: 24px;
+  }
+
+  .title-container p {
+    font-size: 14px;
+  }
+
+  button[type="submit"] {
+    font-size: 15px;
+  }
+}

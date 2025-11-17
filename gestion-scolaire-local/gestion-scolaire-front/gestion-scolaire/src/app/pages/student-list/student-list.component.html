@@ -1,0 +1,80 @@
+<app-navbar></app-navbar>
+
+<div class="student-liste-container mx-2 mx-md-3">
+  <h2 class="text-center mb-4">Liste des Étudiants</h2>
+
+  <!-- Filtres -->
+  <div class="row g-3 mb-4 filters">
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <select class="form-select" [(ngModel)]="selectedNiveau" (change)="applyFilters()">
+        <option value="">Tous les niveaux</option>
+        @for (n of niveaux; track n) {
+        <option>{{ n.niveau }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <select class="form-select" [(ngModel)]="selectedDomaine" (change)="applyFilters()">
+        <option value="">Tous les domaines</option>
+        @for (d of domaines; track d) {
+        <option [value]="d.intitule">{{ d.intitule }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-sm-6 col-md-4 col-lg-3">
+      <select class="form-select" [(ngModel)]="selectedSession" (change)="applyFilters()">
+        <option value="">Toutes les sessions</option>
+        @for (s of sessions; track s) {
+        <option [value]="s.type_session">{{ s.type_session }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  <!-- Table responsive -->
+  <div class="table-responsive">
+    <table class="table table-striped table-hover align-middle text-center">
+      <thead class="table-primary">
+        <tr>
+          <th>Identifiant</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Niveau</th>
+          <th>Date d'Inscription</th>
+          <th>Téléphone</th>
+          <th>Email</th>
+          <th>Domaine</th>
+          <th>Session</th>
+          @if (!isProf) {
+            <th>Action</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (student of etudinats; track student) {
+        <tr>
+          <td>{{ student.num_etudiant }}</td>
+          <td>{{ student.nom }}</td>
+          <td>{{ student.prenom }}</td>
+          <td>{{ student.niveau }}</td>
+          <td>{{ student.date_inse }}</td>
+          <td>{{ student.numero_telephone }}</td>
+          <td>{{ student.email }}</td>
+          <td>{{ student.domaine }}</td>
+          <td>{{ student.type_session }}</td>
+          @if (!isProf) {
+            <td>
+              <div class="d-flex flex-column flex-sm-row justify-content-center align-items-center gap-1 flex-wrap">
+                <button class="btn btn-success btn-sm" (click)="editStudent(student.num_etudiant)">Modifier</button>
+                <button class="btn btn-danger btn-sm" (click)="goToPaiement(student)">Payé</button>
+                <button class="btn btn-primary btn-sm" (click)="imprimerAttestation(student)">Attestation</button>
+                <button class="btn btn-purple btn-sm" (click)="imprimerCertificat(student)">Certificat</button>
+              </div>
+            </td>
+          }
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

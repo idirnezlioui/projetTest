@@ -1,0 +1,133 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top shadow-sm px-3 px-md-2">
+  <div class="container-fluid">
+    <!-- Logo -->
+    <a class="navbar-brand fw-bold text-info fs-4 ms-3" routerLink="/students">C-Manager</a>
+
+
+    <!-- Bouton hamburger -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      (click)="toggleMenu()"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menu principal -->
+    <div class="collapse navbar-collapse justify-content-end" [ngClass]="{ show: menuOpen }" id="navbarNav">
+      <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3">
+
+        <!-- Étudiants -->
+        @if (!isProf) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" role="button" data-bs-toggle="dropdown">Étudiants</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" routerLink="/students">Étudiants inscrits</a></li>
+              <li><a class="dropdown-item" routerLink="/students/form">Inscrire un étudiant</a></li>
+            </ul>
+          </li>
+        }
+
+        <!-- Enseignants -->
+        @if (!isProf) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Enseignants</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" routerLink="/profs/form">Ajouter</a></li>
+              <li><a class="dropdown-item" routerLink="/profs/liste">Liste</a></li>
+              <li><a class="dropdown-item" routerLink="/profs/affectation">Affectations</a></li>
+            </ul>
+          </li>
+        }
+
+        <!-- Paiements -->
+        @if (!isProf) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Paiements</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" routerLink="/student/paiment">Effectuer un paiement</a></li>
+              <li><a class="dropdown-item" routerLink="/paiement/etat">État des paiements</a></li>
+            </ul>
+          </li>
+        }
+
+        <!-- Notes -->
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Notes</a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" routerLink="/notes/form">Relevé</a></li>
+            <li><a class="dropdown-item" routerLink="/notes/form">Imprimer</a></li>
+          </ul>
+        </li>
+
+        <!-- Documents -->
+        @if (!isProf) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Documents</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" routerLink="/note/impression">Imprimer un reçu</a></li>
+            </ul>
+          </li>
+        }
+
+        <!-- Présence -->
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/presence">Présence</a>
+        </li>
+
+        <!-- À propos -->
+        @if (!isProf) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown">À propos</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              @for (menu of aproposOptions; track menu.label) {
+                <li class="dropdown-submenu dropend">
+                  <a class="dropdown-item dropdown-toggle" role="button" (click)="toggleSubmenu(menu.label)">{{ menu.label }}</a>
+                  <ul class="dropdown-menu">
+                    @for (item of menu.children; track item.label) {
+                      <li><a class="dropdown-item" [routerLink]="item.link">{{ item.label }}</a></li>
+                    }
+                  </ul>
+                </li>
+              }
+            </ul>
+          </li>
+
+          <!-- Alertes -->
+          <li class="nav-item d-flex align-items-center ms-md-2">
+            <a class="nav-link d-flex align-items-center" (click)="navigaTo('/alertes/paiement')">
+              <img src="img/alerte.png" width="22" height="22" class="me-1" alt="alertes" />
+              <span>Alertes</span>
+            </a>
+          </li>
+        }
+
+        <!-- Admin -->
+        @if (isAdmin) {
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle text-warning fw-semibold" data-bs-toggle="dropdown">
+              Administration
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" routerLink="/utilisateurs">Personnel</a></li>
+              <li><a class="dropdown-item" routerLink="/historique/ajout-etudiant">Ajouts étudiants</a></li>
+              <li><a class="dropdown-item" routerLink="/historique/paiements">Historique paiements</a></li>
+            </ul>
+          </li>
+        }
+
+        <!-- Déconnexion -->
+        <li class="nav-item mt-2 mt-lg-0">
+          <button class="btn btn-danger btn-sm px-3 d-flex align-items-center gap-2 logout-btn" (click)="logout()">
+            <img src="img/deconnexion.png" width="18" height="18" alt="logout" />
+            <span>Déconnexion</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

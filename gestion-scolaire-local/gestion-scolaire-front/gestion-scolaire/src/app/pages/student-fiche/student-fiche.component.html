@@ -1,0 +1,67 @@
+<div class="fiche-etudiant p-4">
+  <div class="fiche-header d-flex flex-column flex-md-row align-items-center justify-content-between mb-4">
+    <h2 class="text-center text-md-start mb-3 mb-md-0">Fiche de renseignement personnels</h2>
+    <div class="img-etudiant">
+      @if (etudiant.image) {
+        <img [src]="'/uploads/' + etudiant.image" alt="Photo étudiant" />
+      }
+    </div>
+  </div>
+
+  <div class="renseignement row gx-3 gy-3">
+    <div class="rens col-12 col-md-6">
+      <h4>Nom, Prénom</h4>
+      <p>{{ etudiant.nom || 'votre nom' }} {{ etudiant.prenom || 'et prénom' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Date de Naissance</h4>
+      <p>{{ etudiant.date_naiss || 'date de naissance' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Lieu de Naissance</h4>
+      <p>{{ etudiant.lieu_naiss || 'lieu de naissance' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Téléphone</h4>
+      <p>{{ etudiant.numero_telephone || 'numéro de téléphone' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Email</h4>
+      <p>{{ etudiant.email || 'e-mail' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Nationalité</h4>
+      <p>{{ etudiant.nationalite || 'nationalité' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Niveau</h4>
+      <p>{{ etudiant.niveau || 'niveau' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Domaine</h4>
+      <p>{{ etudiant.domaine || 'domaine' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Session</h4>
+      <p>{{ etudiant.type_session || 'session' }}</p>
+    </div>
+
+    <div class="rens col-12 col-md-6">
+      <h4>Date d'inscription</h4>
+      <p>{{ etudiant.date_inse || 'inscrit le' }}</p>
+    </div>
+  </div>
+
+  <div class="fiche-bottom text-end mt-4">
+    <h4>Date et Signature</h4>
+    <p>{{ currentDate }}</p>
+  </div>
+</div>

@@ -1,0 +1,145 @@
+/* ===== Structure générale ===== */
+.personnel-container {
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Formulaire ===== */
+.form-panel {
+  background-color: #ffffff;
+  border-radius: 12px;
+  transition: all 0.3s ease-in-out;
+}
+
+.form-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-panel input,
+.form-panel select {
+  border-radius: 8px;
+  border: 1px solid #d0d7de;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-panel input:focus,
+.form-panel select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+  outline: none;
+}
+
+/* ===== Erreurs ===== */
+.error {
+  color: #b02a37;
+  font-size: 13px;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  background-color: #f8d7da;
+  border-left: 4px solid #b02a37;
+  border-radius: 4px;
+  animation: fadeIn 0.3s ease;
+}
+
+/* ===== Liste ===== */
+.list-panel {
+  background-color: #ffffff;
+  border-radius: 12px;
+}
+
+.list-header select {
+  min-width: 180px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+}
+
+.list-header select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 5px rgba(13, 110, 253, 0.3);
+}
+
+/* ===== Tableau ===== */
+.scrollable-table-container {
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+.table thead {
+  background: linear-gradient(90deg, #0d6efd, #007bff);
+  color: #fff;
+  font-weight: 600;
+}
+
+.table td {
+  font-size: 14px;
+  vertical-align: middle;
+  color: #333;
+}
+
+.table tr:hover {
+  background-color: #eef4ff;
+  transition: 0.3s ease;
+}
+
+/* ===== Boutons icônes ===== */
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  margin: 0 4px;
+  transition: transform 0.2s ease;
+}
+
+.icon-button img {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-button:hover {
+  transform: scale(1.15);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .list-header select {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .form-panel h3,
+  .list-header h3 {
+    text-align: center;
+  }
+
+  .icon-button img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .scrollable-table-container {
+    max-height: 350px;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

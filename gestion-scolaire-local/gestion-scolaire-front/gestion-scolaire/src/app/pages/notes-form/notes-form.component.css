@@ -1,0 +1,114 @@
+/* === Structure principale === */
+.notes-wrapper {
+  background: #f8fafc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* === Titre principal === */
+h2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #0d6efd;
+}
+
+/* === Carte principale === */
+.card {
+  border-radius: 16px !important;
+  background: #ffffff;
+}
+
+/* === Tableau des notes === */
+.notes-table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.notes-table th {
+  background-color: #0d6efd !important;
+  color: #fff !important;
+  font-weight: 600;
+}
+
+.notes-table td {
+  vertical-align: middle;
+}
+
+.notes-table tr:hover {
+  background-color: #f2f6ff;
+  transition: background 0.3s ease;
+}
+
+/* === Styles pour les notes colorées === */
+.note-rouge td {
+  background-color: #ffe6e6 !important;
+}
+
+.note-orange td {
+  background-color: #fff7e6 !important;
+}
+
+.note-verte td {
+  background-color: #e7ffe6 !important;
+}
+
+/* === Inputs === */
+input[type="number"] {
+  border-radius: 6px;
+  border: 1px solid #ced4da;
+  padding: 6px;
+  text-align: center;
+  transition: border 0.3s ease;
+}
+
+input[type="number"]:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 6px rgba(13, 110, 253, 0.3);
+}
+
+/* === Résumé étudiant === */
+.student-summary p {
+  margin: 0;
+  font-size: 15px;
+  color: #333;
+}
+
+.student-summary strong {
+  color: #0d6efd;
+}
+
+/* === Pied de page (moyenne + boutons) === */
+.notes-footer {
+  border-top: 1px solid #dee2e6;
+  padding-top: 20px;
+}
+
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+/* === Responsive === */
+@media (max-width: 768px) {
+  .card-body {
+    padding: 1.5rem;
+  }
+
+  .notes-table th,
+  .notes-table td {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .notes-footer .btn {
+    width: 100%;
+  }
+}

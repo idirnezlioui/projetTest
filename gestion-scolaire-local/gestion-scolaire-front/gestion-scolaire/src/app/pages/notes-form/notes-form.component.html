@@ -1,0 +1,83 @@
+<app-navbar></app-navbar>
+
+<div class="notes-wrapper container-fluid py-4">
+  <div class="card shadow-sm border-0 rounded-4 mx-auto" style="max-width: 900px;">
+    <div class="card-body p-4">
+
+      <h2 class="text-center fw-bold mb-4 text-primary">📘 Relevé de Notes</h2>
+
+      <div class="notes-container d-flex flex-column gap-4">
+        <app-student-search (studentSelected)="onStudentSelected($event)"></app-student-search>
+
+        <div id="releve-section">
+          @if (selectedStudent) {
+          <div class="student-summary mt-3 p-3 rounded bg-light border-start border-4 border-primary shadow-sm">
+            <div class="row g-2">
+              <div class="col-md-6">
+                <p><strong>Nom :</strong> {{ selectedStudent.nom }} {{ selectedStudent.prenom }}</p>
+                <p><strong>Matricule :</strong> {{ selectedStudent.num_etudiant }}</p>
+              </div>
+              <div class="col-md-6">
+                <p><strong>Niveau :</strong> {{ selectedStudent.niveau }}</p>
+                <p><strong>Domaine :</strong> {{ selectedStudent.domaine }}</p>
+                <p><strong>Session :</strong> {{ selectedStudent.type_session }}</p>
+              </div>
+            </div>
+          </div>
+          }
+
+          <form [formGroup]="formGroup" (ngSubmit)="enregistrerNotes()" class="notes-form mt-4">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle text-center notes-table">
+                <thead class="table-primary">
+                  <tr>
+                    <th>Module</th>
+                    <th>Note (/20)</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="notes">
+                  @for (ctrl of notesArray.controls; track $index) {
+                  <tr [formGroupName]="$index" [ngClass]="getNoteClass(ctrl.value.note)">
+                    <td class="fw-medium">{{ ctrl.value.intitule }}</td>
+                    <td>
+                      <input
+                        type="number"
+                        class="form-control text-center mx-auto"
+                        formControlName="note"
+                        min="0"
+                        max="20"
+                        style="max-width: 100px;"
+                      />
+                    </td>
+                  </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+
+            <div class="notes-footer text-center mt-4">
+              <p class="moyenne fs-5 mb-3">
+                Moyenne :
+                <strong class="text-primary">{{ moyenne | number : "1.2-2" }}</strong> / 20
+              </p>
+              <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button type="submit" class="btn btn-primary px-4" [disabled]="formGroup.invalid">
+                  💾 Enregistrer
+                </button>
+                @if (!isProf) {
+                <button class="btn btn-outline-primary px-4" type="button" (click)="genererReleve()">
+                  📄 Relevé de notes
+                </button>
+                <button class="btn btn-success px-4" type="button" (click)="genererEtUploaderPDF()">
+                  📥 Ajouter aux documents
+                </button>
+                }
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

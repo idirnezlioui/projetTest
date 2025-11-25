@@ -3,6 +3,27 @@ import { Injectable } from '@angular/core';
 import { ProfAffectation } from './../models/prof-affectation.model';
 import { Observable } from 'rxjs';
 
+export interface ModuleProfesseur {
+  ref_module: string;
+  id_niveau: number;
+  module_intitule: string;
+  niveau: string;
+  domaine_intitule: string;
+  ref_domaine: string;
+}
+
+export interface EtudiantModule {
+  num_etudiant: string;
+  nom: string;
+  prenom: string;
+  email: string;
+  nombre_seance: number;
+  module_intitule: string;
+  niveau: string;
+  domaine_intitule: string;
+  ref_domaine: string;
+}
+
 @Injectable({
   providedIn: 'root'
 })

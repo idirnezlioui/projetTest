@@ -38,4 +38,16 @@ const deleteUtilisateur = async (req, res) => {
   }
 };
 
-module.exports={getAllutilisateurs,createUtilisateur,updateUtilisateur,deleteUtilisateur}
+const getProfs = async (req, res) => {
+  try {
+    const profs = await Utilisateur.getProfs()
+    return res.status(200).json(profs);
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ error: "Erreur lors de la récupération des utilisateurs" });
+  }
+};
+
+
+
+module.exports={getAllutilisateurs,createUtilisateur,updateUtilisateur,deleteUtilisateur,getProfs}

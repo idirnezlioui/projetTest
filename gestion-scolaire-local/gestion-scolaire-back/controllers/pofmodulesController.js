@@ -89,10 +89,54 @@ const deleteSingle = async (req, res) => {
     console.error('Erreur dans deleteSingle:', error);
     res.status(500).json({ error: 'Erreur lors de la suppression' });
   }
+
+  
+};
+const getNiveauxByProfConnecte = async (req, res) => {
+  const id_utilisateur = req.user.id; // vient du token JWT
+
+  try {
+    const niveaux = await ProfModule.getNiveauxByUtilisateur(id_utilisateur);
+    res.status(200).json(niveaux);
+  } catch (error) {
+    console.error("Erreur getNiveauxByProfConnecte :", error);
+    res.status(500).json({ error: "Erreur lors de la récupération des niveaux du prof." });
+  }
 };
 
+// ✅ Modules du prof pour un niveau donné
+const getModulesByProf = async (req, res) => {
+  const id_utilisateur = req.user.id;
+  const { id_niveau } = req.params;
+
+  try {
+    const modules = await ProfModule.getModulesByUtilisateurAndNiveau(id_utilisateur, id_niveau);
+    res.status(200).json(modules);
+  } catch (error) {
+    console.error("Erreur getModulesByProf :", error);
+    res.status(500).json({ error: "Erreur lors de la récupération des modules du prof." });
+  }
+};
+
+// ✅ Étudiants pour présence (niveau + module du prof)
+const getEtudiantsByModuleProf = async (req, res) => {
+  const id_utilisateur = req.user.id;
+  const { id_niveau, ref_module } = req.params;
+
+  try {
+    const etudiants = await ProfModule.getEtudiantsPourPresence(
+      id_utilisateur,
+      id_niveau,
+      ref_module
+    );
+    res.status(200).json(etudiants);
+  } catch (error) {
+    console.error("Erreur getEtudiantsByModuleProf :", error);
+    res.status(500).json({ error: "Erreur lors de la récupération des étudiants du module." });
+  }
+}
 
 
 
 
-module.exports={gettAllProfmod ,createAffectations,getAffectationsByProf,deleteByModule,deleteByNiveau,addSingleAffectation,deleteSingle}
+module.exports={gettAllProfmod ,createAffectations,getAffectationsByProf,deleteByModule,deleteByNiveau,addSingleAffectation,deleteSingle,getModulesByProf,getEtudiantsByModuleProf,getNiveauxByProfConnecte,getModulesByProf,getEtudiantsByModuleProf}

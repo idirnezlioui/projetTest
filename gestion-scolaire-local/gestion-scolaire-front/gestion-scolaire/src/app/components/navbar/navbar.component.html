@@ -74,6 +74,13 @@
           </li>
         }
 
+        <!-- Mes Séances (professeurs uniquement) -->
+        @if (isProf) {
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/mes-seances">Mes Séances</a>
+          </li>
+        }
+
         <!-- Présence -->
         <li class="nav-item">
           <a class="nav-link" routerLink="/presence">Présence</a>

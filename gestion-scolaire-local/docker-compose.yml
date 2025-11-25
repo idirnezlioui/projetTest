@@ -52,8 +52,8 @@ services:
     image: gestion-etudiants:latest
     depends_on:
       - back
-    expose:
-      - "80"
+    ports:
+      - "8080:80"
 
   nginx-proxy:
     image: jc21/nginx-proxy-manager:latest

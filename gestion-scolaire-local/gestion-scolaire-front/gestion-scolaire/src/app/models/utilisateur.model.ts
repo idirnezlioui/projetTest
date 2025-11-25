@@ -5,5 +5,5 @@ export interface Utilisateur {
   mail: string;
   mot_pass: string;
   diplome: string;
-  role: 'admin' | 'user' | 'secretaire';
+  role: 'admin' | 'user' | 'secretaire'|'prof';
 }

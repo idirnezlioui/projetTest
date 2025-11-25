@@ -26,4 +26,9 @@ export class UtilisateurService {
   delete(id: number): Observable<any> {
     return this.http.delete(`${this.url}/${id}`);
   }
+
+  getProfs(): Observable<Utilisateur[]> {
+    return this.http.get<Utilisateur[]>(`${this.url}/profs`);
+
+  }
 }

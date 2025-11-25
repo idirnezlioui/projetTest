@@ -2,8 +2,8 @@
   <h3>Rechercher un enseignant</h3>
   <div class="search-fields">
     <input
-      type="number"
-      placeholder="Par matricule..."
+      type="text"
+      placeholder="Par identifiant..."
       [(ngModel)]="searchId"
       (input)="searchById()"
     />
@@ -17,14 +17,13 @@
 
   <div class="teacher-list" *ngIf="showDropdown && filterProfs.length">
     <ul>
-      @for (prof of filterProfs; track prof) {
-        <li (click)="selectProf(prof)">
-          {{ prof.nom }} {{ prof.prenom }} (ID: {{ prof.id_prof }})
-        </li>
+      @for (utilisateur of filterProfs; track utilisateur.id_utilisateur) {
+      <li (click)="selectProf(utilisateur)">
+        {{ utilisateur.nom }} {{ utilisateur.prenom }} (ID:
+        {{ utilisateur.id_utilisateur }})
+      </li>
+
       }
-      
     </ul>
   </div>
-  
 </div>
-
